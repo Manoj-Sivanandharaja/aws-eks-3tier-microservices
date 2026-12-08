@@ -3,6 +3,8 @@
 A 3-tier web application packaged with multi-stage Docker builds, stored in **Amazon ECR**, orchestrated on **Amazon EKS (Kubernetes 1.37)**, exposed via the **AWS Load Balancer Controller (ALB)**, and backed by **Redis** and **Amazon RDS PostgreSQL**.
 
 ## Architecture Overview
+
+![Architecture Diagram](docs/images/architecture-diagram.webp)
 - **Ingress & Edge Routing:** Internet-facing AWS Application Load Balancer (`target-type: ip`) provisioned via Kubernetes `Ingress`, routing `/` to Nginx and `/api/*` to the Flask API.
 - **Presentation Tier:** Nginx (`nginx:1.27-alpine`) serving a health-check dashboard across 2 pod replicas.
 - **Application Tier:** Python 3.12 Flask + Gunicorn REST API built with a multi-stage `Dockerfile` (non-root `appuser`), deployed across 2 pod replicas with resource requests and limits.
